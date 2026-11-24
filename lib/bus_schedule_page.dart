@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
+
 class BusSchedulePage extends StatelessWidget {
+  const BusSchedulePage({super.key});
+
+  static const Color darkRed = Color(0xFF900C27);
+  static const Color lightGreyBg = Color(0xFFF4F6F9);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: lightGreyBg,
       appBar: AppBar(
-        title: Text("Bus Schedule"),
-        backgroundColor: Colors.purple,
+        title: const Text(
+          "Bus Schedule",
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        ),
+        backgroundColor: darkRed,
+        foregroundColor: Colors.white,
         centerTitle: true,
+        elevation: 0,
       ),
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
           buildBusCard("UFTB BUS-1", "08:00 AM", "Tongi College Gate → Campus"),
           buildBusCard("UFTB BUS-2", "09:30 AM", "Tongi College Gate → Campus"),
@@ -19,53 +31,82 @@ class BusSchedulePage extends StatelessWidget {
       ),
     );
   }
+
   Widget buildBusCard(String busName, String time, String route) {
-    return Card(
-      elevation: 5,
-      margin: EdgeInsets.only(bottom: 15),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 25,
-              backgroundColor: Colors.purple,
-              child: Icon(Icons.directions_bus, color: Colors.white),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: darkRed.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
             ),
-            SizedBox(width: 15),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    busName,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+            child: const Icon(Icons.directions_bus, color: darkRed, size: 28),
+          ),
+          const SizedBox(width: 14),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  busName,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    const Icon(Icons.route, size: 14, color: Colors.grey),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        route,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.black54,
+                        ),
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    route,
-                    style: TextStyle(color: Colors.grey[700]),
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    time,
-                    style: TextStyle(
-                      color: Colors.purple,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: darkRed,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              time,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
               ),
             ),
-            Icon(Icons.arrow_forward_ios, size: 16),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

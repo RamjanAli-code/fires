@@ -1,145 +1,226 @@
 import 'package:flutter/material.dart';
-import 'database_helper.dart';
+import 'api_service.dart';
 import 'signup_page.dart';
-import 'HomePage.dart';
 import 'student_home.dart';
 import 'admin_home.dart';
 import 'driver_home.dart';
+
 class LoginPage extends StatelessWidget {
+  LoginPage({super.key});
+
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
-  final db = DatabaseHelper();
+
+  static const Color darkRed = Color(0xFF900C27);
+  static const Color lightGreyBg = Color(0xFFF4F6F9);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.purple.shade50,
+      backgroundColor: lightGreyBg,
       body: Center(
         child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Icon(Icons.directions_bus, size: 80, color: Colors.purple),
-                SizedBox(height: 10),
-                Text(
-                  "Bus Tracking",
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.purple,
-                  ),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: darkRed.withOpacity(0.1),
+                  shape: BoxShape.circle,
                 ),
-                SizedBox(height: 30),
-                Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  elevation: 8,
-                  child: Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Column(
-                      children: [
-                        TextField(
-                          controller: emailController,
-                          decoration: InputDecoration(
-                            hintText: "Username",
-                            prefixIcon: Icon(Icons.person),
-                            filled: true,
-                            fillColor: Colors.purple.withOpacity(0.1),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(15),
-                              borderSide: BorderSide.none,
-                            ),
+                child: const Icon(
+                  Icons.directions_bus_rounded,
+                  size: 64,
+                  color: darkRed,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                "UFTB Smart Bus Tracker",
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: darkRed,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                "Sign in to continue",
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ),
+              ),
+              const SizedBox(height: 28),
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                elevation: 4,
+                shadowColor: Colors.black12,
+                child: Padding(
+                  padding: const EdgeInsets.all(22),
+                  child: Column(
+                    children: [
+                      TextField(
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          hintText: "Email",
+                          prefixIcon: const Icon(Icons.email_outlined, color: darkRed),
+                          filled: true,
+                          fillColor: lightGreyBg,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
                           ),
                         ),
-                        SizedBox(height: 15),
-                        TextField(
-                          controller: passwordController,
-                          obscureText: true,
-                          decoration: InputDecoration(
-                            hintText: "Password",
-                            prefixIcon: Icon(Icons.lock),
-                            filled: true,
-                            fillColor: Colors.purple.withOpacity(0.1),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(15),
-                              borderSide: BorderSide.none,
-                            ),
+                      ),
+                      const SizedBox(height: 15),
+                      TextField(
+                        controller: passwordController,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          hintText: "Password",
+                          prefixIcon: const Icon(Icons.lock_outline, color: darkRed),
+                          filled: true,
+                          fillColor: lightGreyBg,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
                           ),
                         ),
-                        SizedBox(height: 25),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.purple,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: darkRed,
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                            onPressed: () async {
-                              var user = await db.login(
-                                emailController.text,
-                                passwordController.text,
+                          ),
+                          onPressed: () async {
+                            String email = emailController.text.trim();
+                            String password = passwordController.text.trim();
+
+                            if (email.isEmpty || password.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text("Please enter both email and password."),
+                                ),
                               );
-                              if (user != null) {
-                                String role = user["role"]!;
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text("Login Successful")),
-                                );
-                                if (role == "admin") {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => AdminHome()),
-                                  );
-                                } else if (role == "driver") {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => DriverHome()),
-                                  );
-                                } else {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => StudentHome()),
-                                  );
-                                }
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text("Login Failed")),
+                              return;
+                            }
+
+                            var response = await ApiService.login(
+                              email: email,
+                              password: password,
+                            );
+
+                            if (!context.mounted) return;
+
+                            if (response['success'] == true) {
+                              var userData = response['user'];
+                              String userRole =
+                              userData['role'].toString().toLowerCase();
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text("Welcome, ${userData['name']}!"),
+                                ),
+                              );
+
+                             if (userRole == 'student') {
+                              Navigator.pushReplacement(
+                              context,
+                               MaterialPageRoute(
+                               builder: (context) => StudentHome(
+                               studentName: userData['name'] ?? 'Student',
+                               studentEmail: userData['email'] ?? '',
+                                  ),
+                                 ),
+                             );
+                            } else if (userRole == 'driver') {
+                             Navigator.pushReplacement(
+                               context,
+                               MaterialPageRoute(
+                               builder: (context) => DriverHome(driverId: userData['id']),
+                               ),
+                               );
+                               } else if (userRole == 'admin') {
+                               Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                builder: (context) => AdminHome(
+                                adminName: userData['name'] ?? 'System Administrator',
+                                adminEmail: userData['email'] ?? 'admin@uftb.ac.bd',
+                               ),
+                               ),
                                 );
                               }
-                            },
-                            child: Text(
-                              "Login",
-                              style: TextStyle(fontSize: 18),
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    response['message'] ?? "Login Failed",
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                          child: const Text(
+                            "Login",
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
-                        SizedBox(height: 15),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => SignupPage()),
-                            );
-                          },
-                          child: Text(
-                            "Create New Account",
-                            style: TextStyle(color: Colors.purple),
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SignupPage(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          "Don't have an account? Sign Up",
+                          style: TextStyle(
+                            color: darkRed,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+

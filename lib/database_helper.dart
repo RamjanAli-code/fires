@@ -39,7 +39,6 @@ class DatabaseHelper {
   }
   Future<Map<String, String>?> login(
       String email, String password) async {
-
     final db = await database;
     var result = await db.query(
       'users',

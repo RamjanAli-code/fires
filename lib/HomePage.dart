@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-// import  'MyProfile.dart';
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -39,25 +38,11 @@ class HomePage extends StatelessWidget {
                 accountEmail: Text("ra3939753@gmail.com"),
                 currentAccountPictureSize: Size.square(50),
                 currentAccountPicture: CircleAvatar(
-                  //backgroundColor: Color.fromARGB(255, 165, 255, 137),
-                  // child:Text("R",
-                  //  style: TextStyle(fontSize: 30.0, color: Colors.blue),
-                  // ),
                   backgroundImage: AssetImage("assets/amir.png"),
 
                 ),
               ),
             ),
-            // ListTile(
-            //   leading: const Icon(Icons.person),
-            //   title: const Text(' My Profile '),
-            //   onTap: () {
-            //     Navigator.push(
-            //       context,
-            //       MaterialPageRoute(builder: (context) => MyProfile()),
-            //     );
-            //   },
-            // ),
             ListTile(
               leading: const Icon(Icons.bus_alert),
               title: const Text(' My Bus'),
